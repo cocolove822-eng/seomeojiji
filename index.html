@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서머지지 · 서머너즈워 점령전 공덱 룬작 계산기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <script type="module" crossorigin src="./assets/index-CIDM3kcQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BEt_16AX.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="top">
+    <h1>서머지지</h1>
+    <span class="pill" id="acct">계정 불러오는 중…</span>
+    <div class="seg modeseg" role="group" aria-label="화면" id="modeSeg"><button data-mode="wiz" aria-pressed="true">간편</button><button data-mode="spd" aria-pressed="false">공속 계산</button></div>
+    <span class="sp"></span>
+    <button class="tb" id="resetAcc" hidden>기본 계정</button>
+    <label class="tb" style="display:none" for="icons" title="몬스터번호.png, rune_세트번호.png 이름의 이미지 폴더"><input type="file" id="icons" accept="image/*" multiple webkitdirectory>아이콘 불러오기</label>
+    <label class="tb" for="file"><input type="file" id="file" accept=".json,application/json">JSON 올리기</label>
+    <button class="tb" id="skin" style="display:none" aria-pressed="false">게임풍</button>
+    <button class="tb" id="openSet" style="display:none" aria-haspopup="dialog">설정</button>
+  </header>
+
+  <div class="wiz scrolly" id="wiz">
+    <div class="wcol">
+      <h2 class="wtitle">점령전 공덱 자동 룬작</h2>
+      <section class="wcard"><div class="wh"><span class="wn">1</span><b>계정 불러오기</b><span class="wbadge" id="wAccBadge"></span></div>
+        <div class="wacc"><label class="wbtn" for="file">JSON 업로드</label><div class="waccbox" id="wAcc">불러오는 중…</div></div></section>
+      <section class="wcard"><div class="wh"><span class="wn">2</span><b>조합 선택</b></div>
+        <div class="wsub"><div class="wsh"><b>조합 고르기</b><span id="wPriSlot"></span><span class="sp"></span><button type="button" class="wmini" id="wNew">+ 직접 만들기</button><button type="button" class="wmini" id="wMine">내 조합 관리</button><button type="button" class="wmini" id="wEdit" hidden>이 조합 편집</button><button type="button" class="wmini warn" id="wReset" hidden>초기화</button></div>
+          <div class="wsteps" id="wSteps"></div><div id="wPick"></div></div>
+        <div id="wSet"></div>
+        <div class="wrun"><button type="button" class="wgo" id="wGo" disabled>▶ 조합을 고르세요</button><label class="wgr" title="연마 가능한 부옵(체력·공격력·방어력·공격속도)을 연마석 최대치까지 올렸다고 보고 계산해요">연마 보정<select id="wGrind"><option value="">끔</option><option value="hero">영웅 연마석</option><option value="legend">전설 연마석</option><option value="craft">보유 재료 (연마+변환, 최소치)</option><option value="craftAvg">보유 재료 (연마+변환, 평균치)</option></select></label></div>
+        <div class="gancbox" hidden></div></section>
+      <section class="wcard"><div class="wh"><b>저장된 결과</b><span class="mute" id="wSavedN"></span><span class="mute" id="wCloud" style="font-size:11px;margin-left:6px"></span><span class="sp"></span><span class="mute" id="wCmpMsg" style="font-size:11px"></span><button type="button" class="wmini cmpb" id="wCmp" hidden disabled>비교할 결과를 체크하세요</button><button type="button" class="wmini wdel" id="wDelSel" hidden>선택 삭제</button><button type="button" class="wmini" id="wBak" title="저장된 결과를 파일로 내려받아요 (복구용)">백업</button><label class="wmini" title="백업 파일에서 저장된 결과를 불러와 합쳐요">불러오기<input type="file" id="wRestore" accept=".json,application/json" hidden></label></div><div id="wSaved"></div></section>
+    </div>
+  </div>
+
+  <div class="wiz scrolly" id="spd" hidden>
+    <div class="wcol">
+      <h2 class="wtitle">점령전 공속 계산</h2>
+      <section class="wcard"><div class="wh"><b>몬스터 선택 (3마리)</b><span class="wbadge" id="spLead"></span><span class="sp"></span><select class="wsel" id="spCombo" aria-label="조합에서 불러오기"></select></div>
+        <div class="spslots" id="spSlots"></div><datalist id="spList"></datalist></section>
+      <section class="wcard"><div class="wh"><b>연계 방식</b></div>
+        <div class="seg spmode" role="group" aria-label="연계 방식" id="spMode"><button data-m="atb">계증만</button><button data-m="buff">속업만</button><button data-m="both">계증+속업</button></div>
+        <div class="spin2" id="spIn"></div></section>
+      <section class="wcard" id="spOut"></section>
+    </div>
+  </div>
+
+  <div class="main" hidden aria-hidden="true">
+    <aside class="panel" aria-label="조합 목록">
+      <div class="ph">조합 <span class="mute" id="cCount" style="font-weight:600"></span></div>
+      <div class="chips" role="group" aria-label="필터"><button class="chip" data-f="all" aria-pressed="true">전체</button><button class="chip" data-f="ok" aria-pressed="false">바로 가능</button></div>
+      <div class="qrow"><input class="q" type="search" id="q" placeholder="몬스터·조합 검색" aria-label="조합 검색"><button type="button" class="tb addc" id="addCombo" title="조합 직접 추가">+ 조합</button></div>
+      <div class="clist scrolly" id="clist"></div>
+      <div class="mute" style="font-size:11px"><span class="st8"></span> 보유 · <span class="st8 v"></span> 가상 포함</div>
+    </aside>
+
+    <section class="center" aria-label="룬 관리">
+      <div class="chead"><div><div class="nm" id="cName">왼쪽에서 조합을 골라 주세요</div><h2 id="cTitle">조합 선택</h2></div><button type="button" class="tb sm" id="editCombo" hidden>조합 편집</button><div class="seg" role="group" aria-label="화면 배치" id="vMode"><button data-vm="team" aria-pressed="true">팀 한눈에</button><button data-vm="one" aria-pressed="false">몬스터 하나</button></div><div class="seg" role="group" aria-label="보기"><button id="vCur" aria-pressed="true">지금 장착</button><button id="vOpt" aria-pressed="false" disabled>추천 룬작</button></div></div>
+      <div class="mtabs" id="mtabs" role="tablist"></div>
+      <div id="rm" class="rm"><div class="empty" style="grid-column:1/-1">조합을 고르면 몬스터의 스탯과 룬이 게임의 룬 관리 화면처럼 나와요.</div></div>
+    </section>
+
+    <aside class="panel" aria-label="결과">
+      <button class="run" id="go" disabled>최적 룬작 찾기</button><label class="dgr" title="연마 가능한 부옵(체력·공격력·방어력·공격속도)을 연마석 최대치까지 올렸다고 보고 계산해요">연마 보정<select id="dGrind"><option value="">끔</option><option value="hero">영웅 연마석</option><option value="legend">전설 연마석</option><option value="craft">보유 재료 (연마+변환, 최소치)</option><option value="craftAvg">보유 재료 (연마+변환, 평균치)</option></select></label><div class="gancbox dg" hidden></div>
+      <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+      <div class="pmsg" id="pmsg"></div>
+      <div class="pact"><button type="button" class="tb" id="saveP" disabled>이 룬작 저장</button><button type="button" class="tb" id="openP" disabled>저장한 룬작 <span id="pN">0</span></button></div>
+      <div class="verdict" id="vTitle">—</div>
+      <div class="kpis" id="kpis"></div>
+      <div class="vnote" id="vnote" hidden></div>
+      <div class="flow" id="flow"></div>
+      <details class="tld"><summary>턴 그래프 보기</summary><div class="fig" id="tlFig"><svg id="tl" role="img" aria-label="턴 타임라인"></svg></div></details>
+      <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="chk">조건</button><button class="tab" role="tab" aria-selected="false" data-t="mv">옮길 룬 <span id="mvN"></span></button></div>
+      <div class="scrolly" style="flex:1" id="tabBody"><ul class="checks" id="checks"></ul><div id="moves" hidden></div></div>
+    </aside>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-label="설정">
+  <form class="dw" id="opts" onsubmit="return false">
+    <h3>설정 <button type="button" class="tb" id="closeSet">닫기</button></h3>
+    <div class="g">점령전 보너스</div>
+    <label>토템 공격속도 %<input type="number" name="totem" value="15" min="0" max="15"></label>
+    <label>물호박 패시브: 시작 때 이로운 효과 수 <span class="mute">(1개당 공속 +19.695)</span><select name="pumpBuffs"><option value="2" selected>2개 (의지·보호)</option><option value="1">1개</option><option value="0">0개</option></select></label>
+    <label>속연계 기준: 상대 선턴몹 공속 <span class="mute">(연계 몬스터가 이 적보다 먼저 움직여야 함)</span><select name="enemyRef"><option value="src" selected>우리 선턴과 같음 · 패시브 포함 (둥봇 기준)</option><option value="base">우리 선턴과 같음 · 물호박 패시브 제외</option><option value="none">고려 안 함 (우리 덱 행동 순서만)</option></select></label>
+    <label>점령전 보정 (소환사 스킬 전투+길드 전투) 공격력 / 체력 / 방어력 / 치명피해 % <span class="mute">(공격력 = 20+20+속성 21, 유물 공격력은 유물에서 따로)</span>
+      <span style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px"><input type="number" name="flagAtk" value="61" aria-label="점령전 보정 공격력"><input type="number" name="flagHp" value="40" aria-label="점령전 보정 체력"><input type="number" name="flagDef" value="40" aria-label="점령전 보정 방어력"><input type="number" name="flagCd" value="50" aria-label="점령전 보정 치명피해"></span></label>
+    <div class="g">탐색</div>
+    <label>우선순위<select name="priority"><option value="speed">선턴 공격속도 최대</option><option value="dmg">딜 최대 (느림)</option></select></label>
+    <label>연계 여유 공격속도 (+n)<input type="number" name="margin" value="0" min="0" max="20"></label>
+    <label>선턴 공격속도를 낮춰 볼 폭<input type="number" name="leadRange" value="5" min="0" max="40"></label>
+    <label class="chk"><input type="checkbox" name="leadFastest"> 선턴이 가장 빠른 룬을 먼저 가져가기 (4번 치명피해·치명확률 룬이어도)</label>
+    <label>사용할 룬·아티<select name="pool"><option value="all">전체 (다른 몬스터 장착분 포함)</option><option value="noDef">전체 − 점령전 방덱 장착분</option><option value="free">보관함 + 이 조합 장착분만</option></select></label>
+    <label>연마 보정 (연마 가능한 부옵을 연마석 최대치로 가정)<select name="grind"><option value="">끔</option><option value="hero">영웅 연마석 (공속 +4, %+7, 공방 +22, 체력 +450)</option><option value="legend">전설 연마석 (공속 +5, %+10, 공방 +30, 체력 +550)</option><option value="craft">보유 재료: 가진 연마석·변환석으로 연마·변환 추천 (최소치)</option><option value="craftAvg">보유 재료: 가진 연마석·변환석으로 연마·변환 추천 (평균치)</option></select></label>
+    <label>지금 룬 최대한 유지<select name="keep"><option value="0">안 함</option><option value="0.5">약하게</option><option value="2">강하게</option></select></label>
+    <label>슬롯당 탐색 후보 수<input type="number" name="k" value="9" min="5" max="14"></label>
+    <div class="g">딜·조건 기준</div>
+    <label>물이누 협공 2명(본인 제외) 뒷방어력 + <span class="mute">(게임 화면 초록 숫자)</span><input type="number" name="coopDef" value="1472" min="0"></label>
+    <label>시리 2스 방어 무시 가정 %<input type="number" name="sigIgnoreDef" value="100" min="0" max="100"></label>
+    <label>적 방어력<input type="number" name="enemyDef" value="1000" min="0"></label>
+    <label>적 속성 (주피증 아티)<select name="enemyElem"><option value="">반영 안 함</option><option value="fire">불</option><option value="water">물</option><option value="wind">풍</option><option value="light">빛</option><option value="dark">암</option></select></label>
+    <label>타임라인에 비교할 적 공격속도<input type="number" id="enemySpd" placeholder="없음" min="0"></label>
+    <p>총공격속도 = 기본 + 올림(기본 × (신속25 + 토템 + 리더)%) + 룬. 틱당 게이지 = 공격속도 × 7%. 연계는 선턴이 T틱에 움직인 뒤 n번째가 T+n틱 안에 선턴 페이스 이상 게이지를 채우면 성공, 실제 순서는 틱 시뮬레이션으로 확인해요. 미보유 몬스터는 6성 기본 스탯·스킬 MAX의 가상 몬스터로 계산해요. 데이터: SWARFARM. 아바타·룬 아이콘은 직접 그린 그림이에요.</p>
+  </form>
+</div>
+
+<div class="drawer" id="cmpDrawer" hidden role="dialog" aria-labelledby="cmpTitle">
+  <div class="dw cmpw">
+    <h3><span id="cmpTitle">세트 비교</span> <button type="button" class="tb" id="cmpClose">닫기</button></h3>
+    <p class="cmpnote">이 몬스터의 세트 조건만 바꿔 가며 조합 전체를 다시 최적화해요. 다른 두 몬스터의 세트 조건은 그대로지만, 같은 룬을 나눠 쓰기 때문에 그쪽 룬도 달라질 수 있어요.</p>
+    <div class="g">비교할 세트</div>
+    <div class="cmppick" id="cmpPick"></div>
+    <div class="cmpadd"><select class="sel" id="cmpAdd4" aria-label="추가할 4세트"></select><select class="sel" id="cmpAdd2" aria-label="추가할 2세트"></select><button type="button" class="tb" id="cmpAddBtn">후보 추가</button></div>
+    <div class="cmpact"><button type="button" class="tb" id="cmpRec">추천 후보</button><button type="button" class="tb" id="cmpNone">모두 해제</button><span class="cmpn mute" id="cmpN"></span><button type="button" class="run" id="cmpGo">비교 시작</button></div>
+    <div class="bar" aria-hidden="true"><i id="cmpBar"></i></div>
+    <div class="pmsg" id="cmpMsg" role="status"></div>
+    <div id="cmpOut"></div>
+  </div>
+</div>
+
+<div class="drawer" id="pDrawer" hidden role="dialog" aria-labelledby="pTitle">
+  <div class="dw cmpw">
+    <h3><span id="pTitle">저장한 룬작</span> <button type="button" class="tb" id="pClose">닫기</button></h3>
+    <p class="cmpnote">이 조합에서 저장한 룬작이에요. 비교할 것을 체크하면 아래 표에 몬스터별 스탯이 나란히 나와요. 스탯은 지금 설정(깃발·적 방어력 등)으로 다시 계산해요.</p>
+    <div class="g">저장 목록</div>
+    <div id="pList"></div>
+    <div class="g">스펙 비교</div>
+    <div id="pOut"></div>
+  </div>
+</div>
+
+<div class="drawer" id="addDrawer" hidden role="dialog" aria-labelledby="acTitle">
+  <form class="dw cmpw" id="acForm" onsubmit="return false">
+    <h3><span id="acTitle">조합 추가</span> <button type="button" class="tb" id="acClose">닫기</button></h3>
+    <p class="cmpnote">행동 순서대로 3마리 · 속성+이름/별명 검색(물시리, 풍팬더) · 미보유는 6성 40레벨 기본 능력치</p>
+    <div class="actop"><label class="acnm">조합 이름<input id="acName" maxlength="8" placeholder="예: 시홍피" required></label><label class="actp">조합 종류<select id="acType" title="선턴 + 연계: 선턴 스킬의 공속 버프·게이지 증가를 도감 기준으로 반영"><option value="chain">선턴 + 연계</option><option value="lead">선턴만 (순서만)</option><option value="free">자유 (선턴·연계 없음)</option></select></label></div>
+    <div class="g">몬스터 (위에서부터 행동 순서)</div>
+    <div id="acRows"></div>
+    
+    <p class="acchain" id="acChain"></p>
+    <div class="pmsg" id="acMsg" role="status"></div>
+    <div class="acact"><button type="button" class="tb del" id="acDel" hidden>이 조합 삭제</button><span class="sp"></span><button type="button" class="run" id="acSave">저장</button></div>
+  </form>
+</div>
+
+<div class="modal" id="wCalc" hidden role="dialog" aria-label="계산 중"><div class="mbox calc"><div class="spin" aria-hidden="true"></div><b id="wcP">계산 중 0%</b><span class="mute" id="wcSub"></span><span class="mute" style="font-size:11px">창을 닫거나 새로고침하면 계산이 멈춰요</span><button type="button" class="tb" id="wcStop">취소</button><div class="wlog scrolly" id="wcLog"></div></div></div>
+<div class="modal" id="wRes" hidden role="dialog" aria-labelledby="wrTitle"><div class="mbox res"><div class="mh"><b id="wrTitle">추천 룬작</b><span class="mute" id="wrSub"></span><span class="sp"></span><button type="button" class="tb" id="wrSave">이 룬작 저장</button><button type="button" class="tb" id="wrClose" aria-label="닫기">✕</button></div><div class="mbody scrolly" id="wrBody"></div></div></div>
+
+<div class="modal" id="wTgt" hidden role="dialog" aria-labelledby="wtTitle"><div class="mbox tgtm"><div class="mh"><b id="wtTitle">목표 능력치 설정</b><span class="sp"></span><button type="button" class="tb" id="wtClose" aria-label="닫기">✕</button></div>
+  <div class="mbody" id="wtBody"></div>
+  <div class="wtf"><label class="wr"><input type="checkbox" id="wtEx"> 기본 능력치 제외</label><span class="mute wtexh" id="wtExH"></span><span class="sp"></span><button type="button" class="tb" id="wtReset">초기화</button><button type="button" class="wgo wtok" id="wtOk">확인</button></div></div></div>
+
+<div class="modal" id="wMineM" hidden role="dialog" aria-labelledby="wmTitle"><div class="mbox res minem"><div class="mh"><b id="wmTitle">직접 만든 조합</b><span class="sp"></span><button type="button" class="tb" id="wmClose" aria-label="닫기">✕</button></div>
+  <div class="mbody scrolly" id="wmBody"></div></div></div>
+<div class="modal" id="wCmpM" hidden role="dialog" aria-labelledby="wcmTitle"><div class="mbox res cmpm"><div class="mh"><b id="wcmTitle">저장한 결과 비교</b><span class="sp"></span>
+  <label class="wcmo">기준<select class="wsel" id="wcmBase"></select></label>
+  <label class="wcmo"><input type="checkbox" id="wcmDiff"> 차이 나는 줄만</label>
+  <button type="button" class="tb" id="wcmManage">이름·삭제</button><button type="button" class="tb" id="wcmClose" aria-label="닫기">✕</button></div>
+  <div class="mbody scrolly" id="wcmBody"></div></div></div>
+
+<div class="modal" id="wFail" hidden role="alertdialog" aria-labelledby="wfTitle"><div class="mbox failm"><div class="mh"><b id="wfTitle">산출 불가</b><span class="sp"></span><button type="button" class="tb" id="wfClose" aria-label="닫기">✕</button></div>
+  <div class="mbody" id="wfBody"></div><div class="wtf"><span class="sp"></span><button type="button" class="wgo wtok" id="wfOk">확인</button></div></div></div>
+
+</body>
+</html>
