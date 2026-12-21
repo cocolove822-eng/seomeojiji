@@ -6,8 +6,8 @@
 <title>서머지지 · 서머너즈워 점령전 공덱 룬작 계산기</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f9cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235b4dff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M16%205.5%2025%2010.7v10.6L16%2026.5%207%2021.3V10.7z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.95%22/%3E%3Cpath%20d%3D%22M11.5%2018.5%2016%2013.5l4.5%205%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2221.6%22%20r%3D%221.6%22%20fill%3D%22%23ffd54a%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-  <script type="module" crossorigin src="./assets/index-CcWZ4Nn7.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CsXnFRfL.css">
+  <script type="module" crossorigin src="./assets/index-CyLHO1PP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DGybMHxd.css">
 </head>
 <body>
 
@@ -27,15 +27,21 @@
   <div class="wiz scrolly" id="wiz">
     <div class="wcol">
       <h2 class="wtitle">점령전 공덱 자동 룬작</h2>
-      <section class="wcard"><div class="wh"><span class="wn">1</span><b>계정 불러오기</b><span class="wbadge" id="wAccBadge"></span></div>
-        <div class="wacc"><label class="wbtn" for="file">JSON 업로드</label><div class="waccbox" id="wAcc">불러오는 중…</div></div></section>
-      <section class="wcard"><div class="wh"><span class="wn">2</span><b>조합 선택</b></div>
-        <div class="wsub"><div class="wsh"><b>조합 고르기</b><span id="wPriSlot"></span><span class="sp"></span><button type="button" class="wmini" id="wNew">+ 직접 만들기</button><button type="button" class="wmini" id="wMine">내 조합 관리</button><button type="button" class="wmini" id="wEdit" hidden>이 조합 편집</button><button type="button" class="wmini warn" id="wReset" hidden>초기화</button></div>
-          <div class="wsteps" id="wSteps"></div><div id="wPick"></div></div>
-        <div id="wSet"></div>
-        <div class="wrun"><button type="button" class="wgo" id="wGo" disabled>▶ 조합을 고르세요</button><label class="wgr" title="연마 가능한 부옵(체력·공격력·방어력·공격속도)을 연마석 최대치까지 올렸다고 보고 계산해요">연마 보정<select id="wGrind"><option value="">끔</option><option value="hero">영웅 연마석</option><option value="legend">전설 연마석</option><option value="craft">보유 재료 (연마+변환, 최소치)</option><option value="craftAvg">보유 재료 (연마+변환, 평균치)</option></select></label></div>
-        <div class="gancbox" hidden></div></section>
-      <section class="wcard"><div class="wh"><b>저장된 결과</b><span class="mute" id="wSavedN"></span><span class="mute" id="wCloud" style="font-size:11px;margin-left:6px"></span><span class="sp"></span><span class="mute" id="wCmpMsg" style="font-size:11px"></span><button type="button" class="wmini cmpb" id="wCmp" hidden disabled>비교할 결과를 체크하세요</button><button type="button" class="wmini wdel" id="wDelSel" hidden>선택 삭제</button><button type="button" class="wmini" id="wBak" title="저장된 결과를 파일로 내려받아요 (복구용)">백업</button><label class="wmini" title="백업 파일에서 저장된 결과를 불러와 합쳐요">불러오기<input type="file" id="wRestore" accept=".json,application/json" hidden></label></div><div id="wSaved"></div></section>
+      <div class="wsplit">
+        <div class="wleft">
+        <section class="wcard" id="wSavedCard"><div class="wh"><span class="wn">3</span><b>저장된 결과</b><span class="mute" id="wSavedN"></span><span class="mute" id="wCloud" style="font-size:11px;margin-left:6px"></span><span class="sp"></span><span class="mute" id="wCmpMsg" style="font-size:11px"></span><button type="button" class="wmini cmpb" id="wCmp" hidden disabled>체크해서 비교</button><button type="button" class="wmini wdel" id="wDelSel" hidden>선택 삭제</button><button type="button" class="wmini" id="wBak" title="저장된 결과를 파일로 내려받아요 (복구용)">백업</button><label class="wmini" title="백업 파일에서 저장된 결과를 불러와 합쳐요">불러오기<input type="file" id="wRestore" accept=".json,application/json" hidden></label></div><div id="wSaved"></div></section>
+        </div>
+        <div class="wright">
+          <section class="wcard"><div class="wh"><span class="wn">1</span><b>계정 불러오기</b><span class="wbadge" id="wAccBadge"></span></div>
+            <div class="wacc"><label class="wbtn" for="file">JSON 업로드</label><div class="waccbox" id="wAcc">불러오는 중…</div></div></section>
+          <section class="wcard"><div class="wh"><span class="wn">2</span><b>조합 선택</b></div>
+            <div class="wsub"><div class="wsh"><b>조합 고르기</b><span id="wPriSlot"></span><span class="sp"></span><button type="button" class="wmini" id="wNew">+ 직접 만들기</button><button type="button" class="wmini" id="wMine">내 조합 관리</button><button type="button" class="wmini" id="wEdit" hidden>이 조합 편집</button><button type="button" class="wmini warn" id="wReset" hidden>초기화</button></div>
+              <div class="wsteps" id="wSteps"></div><div id="wPick"></div></div>
+            <div id="wSet"></div>
+            <div class="wrun"><button type="button" class="wgo" id="wGo" disabled>▶ 조합을 고르세요</button><label class="wgr" title="연마 가능한 부옵(체력·공격력·방어력·공격속도)을 연마석 최대치까지 올렸다고 보고 계산해요">연마 보정<select id="wGrind"><option value="">끔</option><option value="hero">영웅 연마석</option><option value="legend">전설 연마석</option><option value="craft">보유 재료 (연마+변환, 최소치)</option><option value="craftAvg">보유 재료 (연마+변환, 평균치)</option></select></label></div>
+            <div class="gancbox" hidden></div></section>
+        </div>
+      </div>
     </div>
   </div>
   <div class="wiz scrolly" id="ctr" hidden>
