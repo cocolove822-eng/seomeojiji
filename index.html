@@ -6,8 +6,8 @@
 <title>서머지지 · 서머너즈워 점령전 공덱 룬작 계산기</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f9cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235b4dff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M16%205.5%2025%2010.7v10.6L16%2026.5%207%2021.3V10.7z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.95%22/%3E%3Cpath%20d%3D%22M11.5%2018.5%2016%2013.5l4.5%205%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2221.6%22%20r%3D%221.6%22%20fill%3D%22%23ffd54a%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-  <script type="module" crossorigin src="./assets/index-GPG4YHLW.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CY7tDH7o.css">
+  <script type="module" crossorigin src="./assets/index-DaNWb5Y_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B16fD1QT.css">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
           <section class="wcard"><div class="wh"><span class="wn">1</span><b>계정 불러오기</b><span class="wbadge" id="wAccBadge"></span></div>
             <div class="wacc"><label class="wbtn" for="file">JSON 업로드</label><div class="waccbox" id="wAcc">불러오는 중…</div></div></section>
           <section class="wcard"><div class="wh"><span class="wn">2</span><b>조합 선택</b></div>
-            <div class="wsub"><div class="wsh"><b>조합 고르기</b><span id="wPriSlot"></span><span class="sp"></span><button type="button" class="wmini" id="wNew">+ 직접 만들기</button><button type="button" class="wmini" id="wMine">내 조합 관리</button><button type="button" class="wmini" id="wEdit" hidden>이 조합 편집</button><button type="button" class="wmini warn" id="wReset" hidden>초기화</button></div>
+            <div class="wsub"><div class="wsh"><b>조합 고르기</b><span id="wPriSlot"></span><span class="sp"></span><button type="button" class="wmini" id="wNew">+ 직접 만들기</button><button type="button" class="wmini" id="wMine">조합 편집</button><button type="button" class="wmini" id="wEdit" hidden>이 조합 편집</button><button type="button" class="wmini warn" id="wReset" hidden>초기화</button></div>
               <div class="wsteps" id="wSteps"></div><div id="wPick"></div></div>
             <div id="wSet"></div>
             <div class="wrun"><button type="button" class="wgo" id="wGo" disabled>▶ 조합을 고르세요</button><label class="wgr" title="연마 가능한 부옵(체력·공격력·방어력·공격속도)을 연마석 최대치까지 올렸다고 보고 계산해요">연마 보정<select id="wGrind"><option value="">끔</option><option value="hero">영웅 연마석</option><option value="legend">전설 연마석</option><option value="craft">보유 재료 (연마+변환, 최소치)</option><option value="craftAvg">보유 재료 (연마+변환, 평균치)</option></select></label></div>
@@ -156,9 +156,8 @@
 <div class="drawer" id="addDrawer" hidden role="dialog" aria-labelledby="acTitle">
   <form class="dw cmpw" id="acForm" onsubmit="return false">
     <h3><span id="acTitle">조합 추가</span> <button type="button" class="tb" id="acClose">닫기</button></h3>
-    <p class="cmpnote">행동 순서대로 3마리 · 속성+이름/별명 검색(물시리, 풍팬더) · 미보유는 6성 40레벨 기본 능력치</p>
-    <div class="actop"><label class="acnm">조합 이름<input id="acName" maxlength="8" placeholder="예: 시홍피" required></label><label class="actp">조합 종류<select id="acType" title="선턴 + 연계: 선턴 스킬의 공속 버프·게이지 증가를 도감 기준으로 반영"><option value="chain">선턴 + 연계</option><option value="lead">선턴만 (순서만)</option><option value="free">자유 (선턴·연계 없음)</option></select></label></div>
-    <div class="g">몬스터 (위에서부터 행동 순서)</div>
+    <p class="cmpnote" id="acNote"></p>
+    <div class="actop"><label class="acnm">조합 이름<input id="acName" maxlength="8" placeholder="예: 시홍피" required></label><label class="actp">조합 종류<select id="acType" title="선턴 + 연계: 선턴 스킬의 공속 버프·게이지 증가를 도감 기준으로 반영"><option value="chain">선턴 + 연계</option><option value="lead">선턴만 (순서만)</option><option value="free">자유 (연계 없음)</option></select></label></div>
     <div id="acRows"></div>
     
     <p class="acchain" id="acChain"></p>
@@ -174,8 +173,8 @@
   <div class="mbody" id="wtBody"></div>
   <div class="wtf"><label class="wr"><input type="checkbox" id="wtEx"> 기본 능력치 제외</label><span class="mute wtexh" id="wtExH"></span><span class="sp"></span><button type="button" class="tb" id="wtReset">초기화</button><button type="button" class="wgo wtok" id="wtOk">확인</button></div></div></div>
 
-<div class="modal" id="wMineM" hidden role="dialog" aria-labelledby="wmTitle"><div class="mbox res minem"><div class="mh"><b id="wmTitle">직접 만든 조합</b><span class="sp"></span><button type="button" class="tb" id="wmClose" aria-label="닫기">✕</button></div>
-  <div class="mbody scrolly" id="wmBody"></div></div></div>
+<div class="modal" id="wMineM" hidden role="dialog" aria-labelledby="wmTitle"><div class="mbox res minem"><div class="mh"><b id="wmTitle">조합 편집</b><span class="mseg" id="wmTabs"><button type="button" data-mt="mine">내 조합<em></em></button><button type="button" data-mt="base">기본 조합<em></em></button></span><span class="sp"></span><button type="button" class="tb" id="wmClose" aria-label="닫기">✕</button></div>
+  <div class="mbody scrolly" id="wmBody"></div><p class="mnote" id="wmNote"></p></div></div>
 <div class="modal" id="wCmpM" hidden role="dialog" aria-labelledby="wcmTitle"><div class="mbox res cmpm"><div class="mh"><b id="wcmTitle">저장한 결과 비교</b><span class="sp"></span>
   <label class="wcmo">기준<select class="wsel" id="wcmBase"></select></label>
   <label class="wcmo"><input type="checkbox" id="wcmDiff"> 차이 나는 줄만</label>
