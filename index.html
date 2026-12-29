@@ -6,8 +6,8 @@
 <title>서머지지 · 서머너즈워 점령전 공덱 룬작 계산기</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f9cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235b4dff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M16%205.5%2025%2010.7v10.6L16%2026.5%207%2021.3V10.7z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.95%22/%3E%3Cpath%20d%3D%22M11.5%2018.5%2016%2013.5l4.5%205%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2221.6%22%20r%3D%221.6%22%20fill%3D%22%23ffd54a%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-  <script type="module" crossorigin src="./assets/index-2pB6ZYvn.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BlaCZWA4.css">
+  <script type="module" crossorigin src="./assets/index-CaqpqZGe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-oGZxGewJ.css">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
             <div class="wsub"><div class="wsh"><b>조합 고르기</b><span id="wPriSlot"></span><span class="sp"></span><button type="button" class="wmini" id="wNew">+ 직접 만들기</button><button type="button" class="wmini" id="wMine">조합 편집</button><button type="button" class="wmini" id="wEdit" hidden>이 조합 편집</button><button type="button" class="wmini warn" id="wReset" hidden>초기화</button></div>
               <div class="wsteps" id="wSteps"></div><div id="wPick"></div></div>
             <div id="wSet"></div>
-            <div class="wrun"><button type="button" class="wgo" id="wGo" disabled>▶ 조합을 고르세요</button><label class="wgr" title="연마 가능한 부옵(체력·공격력·방어력·공격속도)을 연마석 최대치까지 올렸다고 보고 계산해요">연마 보정<select id="wGrind"><option value="">끔</option><option value="hero">영웅 연마석</option><option value="legend">전설 연마석</option><option value="craft">보유 재료 (연마+변환, 최소치)</option><option value="craftAvg">보유 재료 (연마+변환, 평균치)</option></select></label></div>
+            <div class="wrun"><button type="button" class="wgo" id="wGo" disabled>▶ 조합을 고르세요</button><label class="wgr" title="연마 가능한 부옵(체력·공격력·방어력·공격속도)을 전설 연마석으로 연마했다고 보고 계산해요. 이미 더 높게 연마한 부옵은 그대로예요">연마 보정<select id="wGrind"><option value="">끔</option><option value="legendAvg">평균치</option><option value="legend">최대치</option><option value="legendSpd1">최대치 (공속 −1)</option></select></label></div>
             <div class="gancbox" hidden></div></section>
         </div>
       </div>
@@ -101,7 +101,7 @@
     </section>
 
     <aside class="panel" aria-label="결과">
-      <button class="run" id="go" disabled>최적 룬작 찾기</button><label class="dgr" title="연마 가능한 부옵(체력·공격력·방어력·공격속도)을 연마석 최대치까지 올렸다고 보고 계산해요">연마 보정<select id="dGrind"><option value="">끔</option><option value="hero">영웅 연마석</option><option value="legend">전설 연마석</option><option value="craft">보유 재료 (연마+변환, 최소치)</option><option value="craftAvg">보유 재료 (연마+변환, 평균치)</option></select></label><div class="gancbox dg" hidden></div>
+      <button class="run" id="go" disabled>최적 룬작 찾기</button><label class="dgr" title="연마 가능한 부옵(체력·공격력·방어력·공격속도)을 전설 연마석으로 연마했다고 보고 계산해요. 이미 더 높게 연마한 부옵은 그대로예요">연마 보정<select id="dGrind"><option value="">끔</option><option value="legendAvg">평균치</option><option value="legend">최대치</option><option value="legendSpd1">최대치 (공속 −1)</option></select></label><div class="gancbox dg" hidden></div>
       <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
       <div class="pmsg" id="pmsg"></div>
       <div class="pact"><button type="button" class="tb" id="saveP" disabled>이 룬작 저장</button><button type="button" class="tb" id="openP" disabled>저장한 룬작 <span id="pN">0</span></button></div>
@@ -131,7 +131,7 @@
     <label>선턴 공격속도를 낮춰 볼 폭<input type="number" name="leadRange" value="5" min="0" max="40"></label>
     <label class="chk"><input type="checkbox" name="leadFastest"> 선턴이 가장 빠른 룬을 먼저 가져가기 (4번 치명피해·치명확률 룬이어도)</label>
     <label>사용할 룬·아티<select name="pool"><option value="all">전체 (다른 몬스터 장착분 포함)</option><option value="noDef">전체 − 점령전 방덱 장착분</option><option value="free">보관함 + 이 조합 장착분만</option></select></label>
-    <label>연마 보정 (연마 가능한 부옵을 연마석 최대치로 가정)<select name="grind"><option value="">끔</option><option value="hero">영웅 연마석 (공속 +4, %+7, 공방 +22, 체력 +450)</option><option value="legend">전설 연마석 (공속 +5, %+10, 공방 +30, 체력 +550)</option><option value="craft">보유 재료: 가진 연마석·변환석으로 연마·변환 추천 (최소치)</option><option value="craftAvg">보유 재료: 가진 연마석·변환석으로 연마·변환 추천 (평균치)</option></select></label>
+    <label>연마 보정 (전설 연마석으로 연마했다고 가정)<select name="grind"><option value="">끔</option><option value="legendAvg">평균치 (공속 +4, %+7, 공방 +24, 체력 +490)</option><option value="legend">최대치 (공속 +5, %+10, 공방 +30, 체력 +550)</option><option value="legendSpd1">최대치, 공속만 −1 (공속 +4, %+10, 공방 +30, 체력 +550)</option></select></label>
     <label>지금 룬 최대한 유지<select name="keep"><option value="0">안 함</option><option value="0.5">약하게</option><option value="2">강하게</option></select></label>
     <label>슬롯당 탐색 후보 수<input type="number" name="k" value="9" min="5" max="14"></label>
     <div class="g">딜·조건 기준</div>
